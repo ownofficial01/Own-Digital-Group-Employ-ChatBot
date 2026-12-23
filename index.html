@@ -51,6 +51,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:8px 16px 24p
 
   <section class="card">
     <h2><span class="step">2</span>Joining payment karein</h2>
+    <div class="row"><span>Joining Fee</span><b>Rs. 250</b></div>
     <div class="row"><span>Bank</span><b>Meezan Bank</b></div>
     <div class="row"><span>Account Name</span><b>Muhammad Rafeeq</b></div>
     <div class="row"><span>Account Number</span><b id="acc">00300115143576</b><button type="button" class="cp" data-copy="00300115143576">Copy</button></div>
@@ -68,11 +69,6 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:8px 16px 24p
       <button type="submit" class="go">Submit – Admin ko WhatsApp par bhejein</button>
     </form>
     <div class="note">Submit dabane par WhatsApp khulega aur aap ka message tayyar hoga. Wahan <b>payment ka screenshot attach</b> karke Send karein.</div>
-  </section>
-
-  <section class="card">
-    <h2>Admin se rabta</h2>
-    <div class="row"><span>Admin WhatsApp (Greece)</span><b dir="ltr">+30 698 552 2039</b><button type="button" class="cp" data-copy="+306985522039">Copy</button></div>
   </section>
 
 </main>
@@ -110,7 +106,7 @@ document.getElementById('f').addEventListener('submit', e => {
     + 'Service: ' + SERVICE + '\n'
     + 'Naam: ' + name + '\n'
     + (num ? 'WhatsApp: ' + num + '\n' : '')
-    + '\nMaine joining payment kar di hai (Meezan Bank – Muhammad Rafeeq). Payment ka screenshot neeche attach kar raha hoon. Shukriya.';
+    + '\nMaine joining fee Rs. 250 payment kar di hai (Meezan Bank – Muhammad Rafeeq). Payment ka screenshot neeche attach kar raha hoon. Shukriya.';
   window.location.href = 'https://wa.me/' + ADMIN + '?text=' + encodeURIComponent(msg);
 });
 </script>
