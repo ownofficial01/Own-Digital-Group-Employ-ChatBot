@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<title>Employee Services – Own Digital Group of Companies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--text:#14202b;--muted:#5d6b78;--brand:#0b7a4b;--brand-t:#fff;--border:#d8e0e6;--soft:#e7f4ee;--warn:#fff7e0;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1519;--card:#182026;--text:#e8eef2;--muted:#93a1ad;--brand:#1aa66a;--border:#2b3740;--soft:#16352a;--warn:#3a3217}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+header{background:var(--brand);color:var(--brand-t);padding:20px 16px;text-align:center}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.92}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.step{display:inline-block;background:var(--brand);color:var(--brand-t);border-radius:999px;width:24px;height:24px;text-align:center;line-height:24px;font-size:.85rem;margin-right:6px}
+.svc{display:flex;gap:12px;align-items:center;border:2px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;width:100%;background:transparent;color:var(--text);text-align:left;font:inherit}
+.svc.on{border-color:var(--brand);background:var(--soft)}
+.svc .ic{font-size:1.8rem}
+.svc small{color:var(--muted);display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted);font-size:.85rem}
+.row b{font-size:1rem;overflow-wrap:anywhere}
+.cp{border:1px solid var(--brand);color:var(--brand);background:transparent;border-radius:999px;padding:4px 12px;font-size:.8rem;cursor:pointer}
+.note{background:var(--warn);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-top:10px}
+label{display:block;font-size:.88rem;margin:10px 0 4px}
+input{width:100%;font-size:1rem;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+button.go{width:100%;margin-top:16px;background:var(--brand);color:var(--brand-t);border:0;border-radius:12px;padding:14px;font-size:1.05rem;cursor:pointer}
+#err{color:#d33;font-size:.88rem;min-height:1.2em;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:8px 16px 24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Employee Services</h1>
+  <p>Own Digital Group of Companies</p>
+</header>
+<main>
+
+  <section class="card">
+    <h2><span class="step">1</span>Service select karein</h2>
+    <button type="button" class="svc" id="svc" aria-pressed="false">
+      <span class="ic">📱</span>
+      <span><b>Social Media Account Creator</b><small>Tap karke select karein</small></span>
+    </button>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>Joining payment karein</h2>
+    <div class="row"><span>Bank</span><b>Meezan Bank</b></div>
+    <div class="row"><span>Account Name</span><b>Muhammad Rafeeq</b></div>
+    <div class="row"><span>Account Number</span><b id="acc">00300115143576</b><button type="button" class="cp" data-copy="00300115143576">Copy</button></div>
+    <div class="note">Payment karne ke baad uska <b>screenshot</b> zaroor lein. Wo aap ko admin ko WhatsApp par bhejna hai.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span>Form bharein aur admin ko bhejein</h2>
+    <form id="f" novalidate>
+      <label for="name">Aap ka naam</label>
+      <input id="name" type="text" autocomplete="name" placeholder="Poora naam likhein">
+      <label for="num">Aap ka WhatsApp number</label>
+      <input id="num" type="tel" autocomplete="tel" placeholder="e.g. 03xx xxxxxxx">
+      <div id="err" role="alert"></div>
+      <button type="submit" class="go">Submit – Admin ko WhatsApp par bhejein</button>
+    </form>
+    <div class="note">Submit dabane par WhatsApp khulega aur aap ka message tayyar hoga. Wahan <b>payment ka screenshot attach</b> karke Send karein.</div>
+  </section>
+
+  <section class="card">
+    <h2>Admin se rabta</h2>
+    <div class="row"><span>Admin WhatsApp (Greece)</span><b dir="ltr">+30 698 552 2039</b><button type="button" class="cp" data-copy="+306985522039">Copy</button></div>
+  </section>
+
+</main>
+<footer>© Own Digital Group of Companies</footer>
+
+<script>
+const ADMIN = '306985522039';
+const SERVICE = 'Social Media Account Creator';
+const svc = document.getElementById('svc');
+let picked = false;
+
+svc.addEventListener('click', () => {
+  picked = !picked;
+  svc.classList.toggle('on', picked);
+  svc.setAttribute('aria-pressed', picked);
+  svc.querySelector('small').textContent = picked ? '✅ Select ho gayi' : 'Tap karke select karein';
+});
+
+document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', async () => {
+  const t = b.dataset.copy;
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied ✓'; }
+  catch (e) { b.textContent = 'Manually copy karein'; }
+  setTimeout(() => b.textContent = 'Copy', 1800);
+}));
+
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const num = document.getElementById('num').value.trim();
+  const err = document.getElementById('err');
+  err.textContent = '';
+  if (!picked) { err.textContent = 'Pehle upar se service select karein.'; return; }
+  if (name.length < 2) { err.textContent = 'Apna naam likhein.'; return; }
+  const msg = 'Assalamualaikum Admin,\n\n'
+    + 'Service: ' + SERVICE + '\n'
+    + 'Naam: ' + name + '\n'
+    + (num ? 'WhatsApp: ' + num + '\n' : '')
+    + '\nMaine joining payment kar di hai (Meezan Bank – Muhammad Rafeeq). Payment ka screenshot neeche attach kar raha hoon. Shukriya.';
+  window.location.href = 'https://wa.me/' + ADMIN + '?text=' + encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
